@@ -43,34 +43,34 @@ protected:
 ### GEHealthAttributesPresenterBase.cpp
 
 ```cpp
-DEFINE_ATTRIBUTE_VALUE_CHANGE_HANDLE(UGEHealthAttributesPresenterBase, Health)
-DEFINE_ATTRIBUTE_VALUE_CHANGE_HANDLE(UGEHealthAttributesPresenterBase, MaxHealth)
-DEFINE_ATTRIBUTE_VALUE_CHANGE_HANDLE(UGEHealthAttributesPresenterBase, HealthRegenRate)
+DEFINE_ATTRIBUTE_VALUE_CHANGE_HANDLE(UGEHealthAttributesPresenterBase, Health);
+DEFINE_ATTRIBUTE_VALUE_CHANGE_HANDLE(UGEHealthAttributesPresenterBase, MaxHealth);
+DEFINE_ATTRIBUTE_VALUE_CHANGE_HANDLE(UGEHealthAttributesPresenterBase, HealthRegenRate);
 
 void UGEHealthAttributesPresenterBase::GetAttributeValues()
 {
     Super::GetAttributeValues();
 
-    UPDATE_ATTRIBUTE_VALUE(UGEHealthAttributes, Health)
-    UPDATE_ATTRIBUTE_VALUE(UGEHealthAttributes, MaxHealth)
-    UPDATE_ATTRIBUTE_VALUE(UGEHealthAttributes, HealthRegenRate)
+    UPDATE_ATTRIBUTE_VALUE(UGEHealthAttributes, Health);
+    UPDATE_ATTRIBUTE_VALUE(UGEHealthAttributes, MaxHealth);
+    UPDATE_ATTRIBUTE_VALUE(UGEHealthAttributes, HealthRegenRate);
 }
 
 void UGEHealthAttributesPresenterBase::BindAttributeValueChangeEvents()
 {
     Super::BindAttributeValueChangeEvents();
 
-    BIND_ATTRIBUTE_VALUE_CHANGE_DELEGATE(UGEHealthAttributes, Health)
-    BIND_ATTRIBUTE_VALUE_CHANGE_DELEGATE(UGEHealthAttributes, MaxHealth)
-    BIND_ATTRIBUTE_VALUE_CHANGE_DELEGATE(UGEHealthAttributes, HealthRegenRate)
+    BIND_ATTRIBUTE_VALUE_CHANGE_DELEGATE(UGEHealthAttributes, Health);
+    BIND_ATTRIBUTE_VALUE_CHANGE_DELEGATE(UGEHealthAttributes, MaxHealth);
+    BIND_ATTRIBUTE_VALUE_CHANGE_DELEGATE(UGEHealthAttributes, HealthRegenRate);
 }
 
 void UGEHealthAttributesPresenterBase::UnBindAttributeValueChangeEvents()
 {
     Super::UnBindAttributeValueChangeEvents();
 
-    UNBIND_ATTRIBUTE_VALUE_CHANGE_DELEGATE(UGEHealthAttributes, Health)
-    UNBIND_ATTRIBUTE_VALUE_CHANGE_DELEGATE(UGEHealthAttributes, MaxHealth)
-    UNBIND_ATTRIBUTE_VALUE_CHANGE_DELEGATE(UGEHealthAttributes, HealthRegenRate)
+    UNBIND_ATTRIBUTE_VALUE_CHANGE_DELEGATE(UGEHealthAttributes, Health);
+    UNBIND_ATTRIBUTE_VALUE_CHANGE_DELEGATE(UGEHealthAttributes, MaxHealth);
+    UNBIND_ATTRIBUTE_VALUE_CHANGE_DELEGATE(UGEHealthAttributes, HealthRegenRate);
 }
 ```
