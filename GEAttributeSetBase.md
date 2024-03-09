@@ -1,11 +1,11 @@
-# 개요
+## 개요
 
 AttributeSet 클래스 작성 시 가장 기본이 되는 클래스로 작성 편의를 위한 각종 매크로와 함수를 제공하고 있습니다.  
 사용 예시는 GEHealthAttributes를 참고하시면 됩니다.
 
-# API
+## API
 
-## 매크로
+### 매크로
 
 - ATTRIBUTE_ACCESSORS
 - GAMEPLAYATTRIBUTE_DOREPLIFETIME_CONDITION_NOTIFY
@@ -19,11 +19,11 @@ AttributeSet 클래스 작성 시 가장 기본이 되는 클래스로 작성 �
 - ADD_LOOSE_GAMEPLAYTAG_CONDITION_WITH_ATTRIBUTE
 - ADD_LOOSE_GAMEPLAYTAG_CONDITION
 
-## 메서드
+### 메서드
 
 - AdjustAttributeForMaxChange
 
-## 가상 메서드
+### 가상 메서드
 
 - ClampAttributes
 - AdjustAttributes
