@@ -3,6 +3,15 @@
 AttributeSet 클래스 작성 시 가장 기본이 되는 클래스로 작성 편의를 위한 각종 매크로와 함수를 제공하고 있습니다.  
 사용 예시는 GEHealthAttributes를 참고하시면 됩니다.
 
+## 주의사항
+
+Attribute와 관련된 최대값과 재생값의 정의가 필수인 것은 아니지만 정의할 경우에는 각각 `Max` 접두사와 `RegenRate` 접미사를 붙여주셔야 합니다.
+ 
+- NewAttribute
+- `Max`NewAttribute
+- NewAttribute`RegenRate`
+
+
 ## API
 
 ### 매크로
