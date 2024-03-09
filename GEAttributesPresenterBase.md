@@ -139,6 +139,36 @@ void UAWCharacterOverlay::SetHealthRegenRate(float Value)
 
 </details>
 
+```mermaid
+classDiagram
+	class GEAttributesPresenterBase
+	class CharacterAttributesPresenter
+	class CharacterOverlay
+	class HealthBar
+	class ManaBar
+	
+	GEAttributesPresenterBase <|-- CharacterAttributesPresenter
+	CharacterAttributesPresenter <|-- CharacterOverlay
+	CharacterOverlay *.. HealthBar
+	CharacterOverlay *.. ManaBar
+	
+	class GEAttributesPresenterBase{
+		+SetAbilitySystem(UAbilitySystemComponent* InAbilitySystem) void
+		#GetAttributeValues() void ~~virtual~~
+		#BindAttributeValueChangeEvents() void ~~virtual~~
+		#UnBindAttributeValueChangeEvents() void ~~virtual~~
+	}
+	
+	class CharacterAttributesPresenter{
+		#SetHealth(float Value) void ~~virtual~~
+		#SetMaxHealth(float Value) void ~~virtual~~
+		#SetHealthRegenRate(float Value) void ~~virtual~~
+		#SetMana(float Value) void ~~virtual~~
+		#SetMaxMana(float Value) void ~~virtual~~
+		#SetManaRegenRate(float Value) void ~~virtual~~
+	}
+```
+
 ## 바인딩 예시
 
 <details>
