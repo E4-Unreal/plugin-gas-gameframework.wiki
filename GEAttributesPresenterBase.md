@@ -139,7 +139,7 @@ void UAWCharacterOverlay::SetHealthRegenRate(float Value)
 
 </details>
 
-## 사용 예시
+## 바인딩 예시
 
 <details>
 <summary>AWPlayerController.h</summary>
