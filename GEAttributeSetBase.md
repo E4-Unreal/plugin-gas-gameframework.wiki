@@ -41,36 +41,36 @@ Attribute와 관련된 최대값과 재생값의 정의가 필수인 것은 아�
 ### GEHealthAttributes.h
 
 ```cpp
-    // 체력
-    UPROPERTY(BlueprintReadOnly, Category = "Health", ReplicatedUsing = OnRep_Health)
-    FGameplayAttributeData Health;
-    ATTRIBUTE_ACCESSORS(ThisClass, Health)
+// 체력
+UPROPERTY(BlueprintReadOnly, Category = "Health", ReplicatedUsing = OnRep_Health)
+FGameplayAttributeData Health;
+ATTRIBUTE_ACCESSORS(ThisClass, Health)
 
-    // 최대 체력
-    UPROPERTY(BlueprintReadOnly, Category = "Health", ReplicatedUsing = OnRep_MaxHealth)
-    FGameplayAttributeData MaxHealth;
-    ATTRIBUTE_ACCESSORS(ThisClass, MaxHealth)
+// 최대 체력
+UPROPERTY(BlueprintReadOnly, Category = "Health", ReplicatedUsing = OnRep_MaxHealth)
+FGameplayAttributeData MaxHealth;
+ATTRIBUTE_ACCESSORS(ThisClass, MaxHealth)
 
-    // 체력 재생
-    UPROPERTY(BlueprintReadOnly, Category = "Health", ReplicatedUsing = OnRep_HealthRegenRate)
-    FGameplayAttributeData HealthRegenRate;
-    ATTRIBUTE_ACCESSORS(ThisClass, HealthRegenRate)
+// 체력 재생
+UPROPERTY(BlueprintReadOnly, Category = "Health", ReplicatedUsing = OnRep_HealthRegenRate)
+FGameplayAttributeData HealthRegenRate;
+ATTRIBUTE_ACCESSORS(ThisClass, HealthRegenRate)
 
-    ...
+...
 
-    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
-    virtual void ClampAttributes(const FGameplayAttribute& Attribute, float& NewValue) const override;
-    virtual void AdjustAttributes(const FGameplayAttribute& Attribute, float OldValue, float NewValue) override;
+virtual void ClampAttributes(const FGameplayAttribute& Attribute, float& NewValue) const override;
+virtual void AdjustAttributes(const FGameplayAttribute& Attribute, float OldValue, float NewValue) override;
 
-    UFUNCTION()
-    virtual void OnRep_Health(const FGameplayAttributeData& OldHealth);
+UFUNCTION()
+virtual void OnRep_Health(const FGameplayAttributeData& OldHealth);
 
-    UFUNCTION()
-    virtual void OnRep_MaxHealth(const FGameplayAttributeData& OldMaxHealth);
+UFUNCTION()
+virtual void OnRep_MaxHealth(const FGameplayAttributeData& OldMaxHealth);
 
-    UFUNCTION()
-    virtual void OnRep_HealthRegenRate(const FGameplayAttributeData& OldHealthRegenRate);
+UFUNCTION()
+virtual void OnRep_HealthRegenRate(const FGameplayAttributeData& OldHealthRegenRate);
 ```
 
 ### GEHealthAttributes.cpp
