@@ -1,5 +1,3 @@
-# GEAttributeSetBase
-
 ## 개요
 
 AttributeSet 클래스 작성 시 가장 기본이 되는 클래스로 작성 편의를 위한 각종 매크로와 함수를 제공하고 있습니다.  
