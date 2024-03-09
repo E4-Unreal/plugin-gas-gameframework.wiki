@@ -7,6 +7,13 @@
 </details>
 
 <details>
+<summary> AbilitySystemComponent </summary>
+
+- [GEAbilitySystemBase](https://github.com/E4-Unreal/plugin-gas-extension/wiki/GEAbilitySystemBase)
+
+</details>
+
+<details>
 <summary> Component </summary>
 
 - [EffectArea](https://github.com/E4-Unreal/plugin-gas-extension/wiki/EffectArea)
