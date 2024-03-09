@@ -1,8 +1,13 @@
 ## 개요
 
 UI에 Attribute 값을 바인딩하기 위한 클래스로 MVP 패턴에서 Presenter 역할을 담당하며 작성 편의를 위한 각종 매크로가 포함되어 있습니다.  
-
 `SetAbilitySystem` 함수를 통해 대상 AbilitySystem을 교체할 수 있으며 필요한 Attribute만 선택적으로 바인딩할 수 있습니다.
+
+## 권장 사항
+
+UI는 플레이어 컨트롤러 클래스에서 다루는 것이 일반적으로 좋습니다.
+
+이 클래스의 자손 클래스를 플레이어 컨트롤러에서 생성하고 소유중인 폰이 교체될 때마다 `SetAbilitySystem`을 호출해주는 것을 권장드립니다.
 
 ## API
 
@@ -21,24 +26,31 @@ UI에 Attribute 값을 바인딩하기 위한 클래스로 MVP 패턴에서 Pres
 - BindAttributeValueChangeEvents
 - UnBindAttributeValueChangeEvents
 
-## 사용 예시
+## 자손 클래스 작성 예시
 
 ### GEHealthAttributesPresenterBase.h
 
 ```cpp
-private:
-    DECLARE_ATTRIBUTE_VALUE_CHANGE_HANDLE(Health);
-    DECLARE_ATTRIBUTE_VALUE_CHANGE_HANDLE(MaxHealth);
-    DECLARE_ATTRIBUTE_VALUE_CHANGE_HANDLE(HealthRegenRate);
+UCLASS()
+class GASEXTENSION_API UGEHealthAttributesPresenterBase : public UGEAttributesPresenterBase
+{
+    GENERATED_BODY()
+
+    DECLARE_ATTRIBUTE_VALUE_CHANGE_HANDLE(Health)
+    DECLARE_ATTRIBUTE_VALUE_CHANGE_HANDLE(MaxHealth)
+    DECLARE_ATTRIBUTE_VALUE_CHANGE_HANDLE(HealthRegenRate)
 
 protected:
-    DECLARE_ATTRIBUTE_SETTER(Health);
-    DECLARE_ATTRIBUTE_SETTER(MaxHealth);
-    DECLARE_ATTRIBUTE_SETTER(HealthRegenRate);
+    DECLARE_ATTRIBUTE_SETTER(Health)
+    DECLARE_ATTRIBUTE_SETTER(MaxHealth)
+    DECLARE_ATTRIBUTE_SETTER(HealthRegenRate)
+
+    /* GEAttributesPresenter */
 
     virtual void GetAttributeValues() override;
     virtual void BindAttributeValueChangeEvents() override;
     virtual void UnBindAttributeValueChangeEvents() override;
+};
 ```
 
 ### GEHealthAttributesPresenterBase.cpp
@@ -73,5 +85,59 @@ void UGEHealthAttributesPresenterBase::UnBindAttributeValueChangeEvents()
     UNBIND_ATTRIBUTE_VALUE_CHANGE_DELEGATE(UGEHealthAttributes, Health);
     UNBIND_ATTRIBUTE_VALUE_CHANGE_DELEGATE(UGEHealthAttributes, MaxHealth);
     UNBIND_ATTRIBUTE_VALUE_CHANGE_DELEGATE(UGEHealthAttributes, HealthRegenRate);
+}
+```
+
+## 사용 예시
+
+### AWPlayerController.h
+
+```cpp
+UCLASS()
+class AUTOWORLD_API AAWPlayerController : public APlayerController
+{
+    GENERATED_BODY()
+
+    UPROPERTY(EditDefaultsOnly, Category = "Config")
+    TSubclassOf<UGEAttributesPresenterBase> AttributesPresenterClass;
+
+    TObjectPtr<UGEAttributesPresenterBase> AttributesPresenter;
+
+public:
+    virtual void AcknowledgePossession(APawn* P) override;
+
+private:
+    void InitAttributesPresenter(APawn* InPawn);
+    void CreateAttributesPresenter();
+};
+```
+
+### AWPlayerController.cpp
+
+```cpp
+void AAWPlayerController::AcknowledgePossession(APawn* P)
+{
+    Super::AcknowledgePossession(P);
+
+    // AttributeSetPresenter 초기화
+    InitAttributesPresenter(P);
+}
+
+void AAWPlayerController::InitAttributesPresenter(APawn* InPawn)
+{
+    // 로컬 컨트롤러만 적용
+    if(!IsLocalController()) return;
+
+    // AttributesPresenter가 아직 생성되지 않은 경우에는 새로 생성합니다.
+    if(AttributesPresenter == nullptr)
+        CreateAttributesPresenter();
+
+    // AttributesPresenter에 AbilitySystem 주입
+    AttributesPresenter->SetAbilitySystem(UAbilitySystemGlobals::GetAbilitySystemComponentFromActor(InPawn));
+}
+
+void AAWPlayerController::CreateAttributesPresenter()
+{
+    AttributesPresenter = Cast<UGEAttributesPresenterBase>(CreateWidget(this, AttributesPresenterClass, "AttributePresenter"));
 }
 ```
