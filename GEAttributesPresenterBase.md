@@ -1,7 +1,8 @@
 ## 개요
 
-UI에 Attribute 값을 바인딩하기 위한 클래스로 MVP 패턴에서 Presenter 역할을 담당하며 작성 편의를 위한 각종 매크로가 포함되어 있습니다.  
-`SetAbilitySystem` 함수를 통해 대상 AbilitySystem을 교체할 수 있으며 필요한 Attribute만 선택적으로 바인딩할 수 있습니다.
+- UI에 Attribute 값을 바인딩하기 위한 클래스로 MVP 패턴에서 Presenter 역할을 담당하며 작성 편의를 위한 각종 매크로가 포함되어 있습니다.
+- `SetAbilitySystem` 함수를 통해 대상 AbilitySystem을 교체할 수 있으며 필요한 Attribute만 선택적으로 바인딩할 수 있습니다. 
+- 
 
 ## 권장 사항
 
@@ -28,7 +29,8 @@ UI는 플레이어 컨트롤러 클래스에서 다루는 것이 일반적으로
 
 ## 자손 클래스 작성 예시
 
-### GEHealthAttributesPresenterBase.h
+<details>
+<summary>GEHealthAttributesPresenterBase.h</summary>
 
 ```cpp
 UCLASS()
@@ -53,7 +55,10 @@ protected:
 };
 ```
 
-### GEHealthAttributesPresenterBase.cpp
+</details>
+
+<details>
+<summary>GEHealthAttributesPresenterBase.cpp</summary>
 
 ```cpp
 DEFINE_ATTRIBUTE_VALUE_CHANGE_HANDLE(UGEHealthAttributesPresenterBase, Health);
@@ -88,9 +93,56 @@ void UGEHealthAttributesPresenterBase::UnBindAttributeValueChangeEvents()
 }
 ```
 
+</details>
+
+<details>
+<summary>AWCharacterOverlay.h</summary>
+
+```cpp
+UCLASS()
+class AUTOWORLD_API UAWCharacterOverlay : public UGEHealthAttributesPresenterBase
+{
+    GENERATED_BODY()
+
+protected:
+    UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
+    TObjectPtr<UAttributeGaugeBar> HealthBar;
+
+protected:
+    virtual void SetHealth(float Value) override;
+    virtual void SetMaxHealth(float Value) override;
+    virtual void SetHealthRegenRate(float Value) override;
+};
+```
+
+</details>
+
+<details>
+<summary>AWCharacterOverlay.cpp</summary>
+
+```cpp
+void UAWCharacterOverlay::SetHealth(float Value)
+{
+    HealthBar->SetCurrentValue(Value);
+}
+
+void UAWCharacterOverlay::SetMaxHealth(float Value)
+{
+    HealthBar->SetMaxValue(Value);
+}
+
+void UAWCharacterOverlay::SetHealthRegenRate(float Value)
+{
+    // TODO
+}
+```
+
+</details>
+
 ## 사용 예시
 
-### AWPlayerController.h
+<details>
+<summary>AWPlayerController.h</summary>
 
 ```cpp
 UCLASS()
@@ -111,8 +163,10 @@ private:
     void CreateAttributesPresenter();
 };
 ```
+</details>
 
-### AWPlayerController.cpp
+<details>
+<summary>AWPlayerController.cpp</summary>
 
 ```cpp
 void AAWPlayerController::AcknowledgePossession(APawn* P)
@@ -141,3 +195,5 @@ void AAWPlayerController::CreateAttributesPresenter()
     AttributesPresenter = Cast<UGEAttributesPresenterBase>(CreateWidget(this, AttributesPresenterClass, "AttributePresenter"));
 }
 ```
+
+</details>
