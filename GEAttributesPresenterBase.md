@@ -228,4 +228,4 @@ void AAWPlayerController::CreateAttributesPresenter()
 
 </details>
 
-![image](https://github.com/E4-Unreal/plugin-gas-extension/assets/59055049/fcaf936f-0a1c-4071-997c-72db78cd3019)
+![image](https://github.com/E4-Unreal/plugin-gas-extension/assets/59055049/cebe8074-f533-46b4-b790-4799cdb17a6a)
