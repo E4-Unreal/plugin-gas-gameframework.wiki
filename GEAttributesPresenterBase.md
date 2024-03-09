@@ -1,6 +1,7 @@
 ## 개요
 
 UI에 Attribute 값을 바인딩하기 위한 클래스로 MVP 패턴에서 Presenter 역할을 담당하며 작성 편의를 위한 각종 매크로가 포함되어 있습니다.  
+
 `SetAbilitySystem` 함수를 통해 대상 AbilitySystem을 교체할 수 있으며 필요한 Attribute만 선택적으로 바인딩할 수 있습니다.
 
 ## API
